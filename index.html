@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard financeiro pessoal: receitas, despesas, gráficos e controle de transações. Projeto de portfólio de Rafael Carvalho.">
+  <title>Dashboard Financeiro — Rafael Carvalho</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Dashboard Financeiro</h1>
+      <p class="subtitulo">Controle de receitas e despesas &middot; projeto de portfólio</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="barra-acoes" aria-label="Ações principais">
+      <label class="campo-mes">
+        Mês de referência
+        <select id="filtro-mes"></select>
+      </label>
+      <button id="btn-nova-transacao" type="button" class="btn btn-primario">+ Nova transação</button>
+    </section>
+
+    <section class="cards" aria-label="Resumo financeiro">
+      <article class="card card-saldo">
+        <span class="card-rotulo">Saldo total</span>
+        <strong class="card-valor" id="saldo-total">R$ 0,00</strong>
+        <small class="card-detalhe">Somando todas as transações</small>
+      </article>
+      <article class="card card-receita">
+        <span class="card-rotulo">Receitas do mês</span>
+        <strong class="card-valor" id="receitas-mes">R$ 0,00</strong>
+        <small class="card-detalhe" id="label-receitas-mes"></small>
+      </article>
+      <article class="card card-despesa">
+        <span class="card-rotulo">Despesas do mês</span>
+        <strong class="card-valor" id="despesas-mes">R$ 0,00</strong>
+        <small class="card-detalhe" id="label-despesas-mes"></small>
+      </article>
+    </section>
+
+    <section class="graficos">
+      <article class="painel">
+        <h2>Receitas x despesas &mdash; últimos 6 meses</h2>
+        <div class="grafico"><canvas id="grafico-mensal" aria-label="Gráfico de barras com receitas e despesas dos últimos 6 meses"></canvas></div>
+        <p id="aviso-grafico" class="aviso" hidden>Não foi possível carregar o gráfico (Chart.js precisa de internet). Os dados da tabela continuam disponíveis.</p>
+      </article>
+      <article class="painel">
+        <h2>Despesas por categoria &mdash; <span id="titulo-pizza-mes"></span></h2>
+        <div class="grafico"><canvas id="grafico-categorias" aria-label="Gráfico de pizza com despesas por categoria"></canvas></div>
+        <p id="sem-dados-pizza" class="aviso" hidden>Sem despesas registradas neste mês.</p>
+      </article>
+    </section>
+
+    <section class="painel">
+      <h2>Transações</h2>
+      <div class="filtros-tabela">
+        <input type="search" id="busca" placeholder="Buscar por descrição..." aria-label="Buscar por descrição">
+        <select id="filtro-categoria" aria-label="Filtrar por categoria">
+          <option value="">Todas as categorias</option>
+        </select>
+      </div>
+      <div class="tabela-responsiva">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Descrição</th>
+              <th>Categoria</th>
+              <th>Tipo</th>
+              <th class="valor">Valor</th>
+              <th><span class="sr-only">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody id="tabela-transacoes"></tbody>
+        </table>
+        <p id="sem-transacoes" class="aviso" hidden>Nenhuma transação encontrada com esses filtros.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+    <div class="modal-conteudo">
+      <h2 id="titulo-modal">Nova transação</h2>
+      <form id="form-transacao">
+        <label>
+          Descrição
+          <input type="text" id="campo-descricao" required maxlength="80" placeholder="Ex.: Supermercado">
+        </label>
+        <label>
+          Valor (R$)
+          <input type="number" id="campo-valor" min="0.01" step="0.01" required placeholder="0,00">
+        </label>
+        <div class="linha-form">
+          <label>
+            Tipo
+            <select id="campo-tipo">
+              <option value="receita">Receita</option>
+              <option value="despesa" selected>Despesa</option>
+            </select>
+          </label>
+          <label>
+            Categoria
+            <select id="campo-categoria"></select>
+          </label>
+        </div>
+        <label>
+          Data
+          <input type="date" id="campo-data" required>
+        </label>
+        <div class="acoes-modal">
+          <button type="button" id="btn-cancelar" class="btn btn-secundario">Cancelar</button>
+          <button type="submit" class="btn btn-primario">Salvar transação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Dashboard Financeiro &middot; HTML, CSS e JavaScript puros &middot; dados salvos no navegador (localStorage)</p>
+      <p>Projeto de portfólio de Rafael Carvalho &middot; <a href="https://github.com/rafadecarvalho9896-a11y">github.com/rafadecarvalho9896-a11y</a></p>
+    </div>
+  </footer>
+</body>
+</html>

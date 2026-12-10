@@ -1,0 +1,282 @@
+/* Dashboard Financeiro — Rafael Carvalho
+   Paleta: laranja e roxo da marca linkado sobre fundo creme. */
+
+:root {
+  --laranja: #ff6a1a;
+  --roxo: #6c2bd9;
+  --roxo-escuro: #4c1d9e;
+  --creme: #fffbf4;
+  --branco: #ffffff;
+  --texto: #1f2430;
+  --texto-suave: #5b6170;
+  --borda: #e8e0d5;
+  --verde: #15803d;
+  --verde-claro: #e7f6ec;
+  --vermelho: #b91c1c;
+  --vermelho-claro: #fdecec;
+  --sombra: 0 2px 10px rgba(31, 36, 48, 0.08);
+  --raio: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--creme);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.container {
+  width: min(1100px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.topo {
+  background: linear-gradient(120deg, var(--roxo), var(--roxo-escuro));
+  color: var(--branco);
+  padding: 2rem 0 1.5rem;
+}
+
+.topo h1 { margin: 0; font-size: 1.75rem; }
+.subtitulo { margin: 0.25rem 0 0; opacity: 0.85; }
+
+main { padding: 1.5rem 0 2.5rem; }
+
+.barra-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.campo-mes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+select,
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="date"] {
+  font: inherit;
+  color: var(--texto);
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  min-width: 0;
+}
+
+select:focus,
+input:focus,
+button:focus-visible {
+  outline: 3px solid rgba(255, 106, 26, 0.45);
+  outline-offset: 1px;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+}
+
+.btn-primario { background: var(--laranja); color: #fff; }
+.btn-primario:hover { background: #e85a10; }
+.btn-secundario { background: #efe9e0; color: var(--texto); }
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 1.1rem 1.25rem;
+  border-top: 5px solid var(--roxo);
+}
+
+.card-saldo { border-top-color: var(--roxo); }
+.card-receita { border-top-color: var(--verde); }
+.card-despesa { border-top-color: var(--vermelho); }
+
+.card-rotulo {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+}
+
+.card-valor { display: block; font-size: 1.7rem; margin: 0.3rem 0; }
+.card-receita .card-valor { color: var(--verde); }
+.card-despesa .card-valor { color: var(--vermelho); }
+.card-detalhe { color: var(--texto-suave); font-size: 0.85rem; }
+
+.graficos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.painel {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 1.25rem;
+}
+
+.painel h2 { margin: 0 0 1rem; font-size: 1.1rem; }
+
+.grafico { position: relative; height: 280px; }
+
+.filtros-tabela {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.filtros-tabela input { flex: 1 1 200px; }
+
+.tabela-responsiva { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--borda);
+  white-space: nowrap;
+}
+
+th { color: var(--texto-suave); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td.valor, th.valor { text-align: right; font-variant-numeric: tabular-nums; }
+td.valor.receita { color: var(--verde); font-weight: 700; }
+td.valor.despesa { color: var(--vermelho); font-weight: 700; }
+
+.etiqueta {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+.etiqueta.receita { background: var(--verde-claro); color: var(--verde); }
+.etiqueta.despesa { background: var(--vermelho-claro); color: var(--vermelho); }
+
+.btn-excluir {
+  background: none;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  color: var(--vermelho);
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+.btn-excluir:hover { background: var(--vermelho-claro); }
+
+.aviso {
+  color: var(--texto-suave);
+  background: #f6f1e8;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 36, 48, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.modal[hidden] { display: none; }
+
+.modal-conteudo {
+  background: var(--branco);
+  border-radius: var(--raio);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  padding: 1.5rem;
+  width: min(480px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-conteudo h2 { margin-top: 0; }
+
+.modal-conteudo form { display: grid; gap: 0.9rem; }
+.modal-conteudo label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.linha-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.acoes-modal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.rodape {
+  border-top: 1px solid var(--borda);
+  padding: 1.25rem 0 2rem;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.rodape a { color: var(--roxo); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .topo h1 { font-size: 2.1rem; }
+}
+
+@media (min-width: 900px) {
+  .graficos { grid-template-columns: 3fr 2fr; }
+}
